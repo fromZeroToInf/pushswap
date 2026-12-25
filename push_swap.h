@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/25 16:19:38 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/25 20:21:35 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 
 typedef struct s_stack
 {
@@ -49,5 +50,6 @@ void	rr(t_ps *ps);
 void	sa(t_ps *ps);
 void	sb(t_ps *ps);
 void	ss(t_ps *ps);
+int		parse_int(const char *str, int *out);
 
 #endif
