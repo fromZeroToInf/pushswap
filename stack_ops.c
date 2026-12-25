@@ -6,16 +6,15 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:28:13 by shur              #+#    #+#             */
-/*   Updated: 2026/12/25 13:13:43 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/25 16:16:48 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 void	swap(t_stack *a)
 {
-	ssize_t	tmp;
+	int	tmp;
 
 	if (!a || a->size < 2)
 		return ;
@@ -26,7 +25,7 @@ void	swap(t_stack *a)
 
 void	push(t_stack *dest, t_stack *src)
 {
-	size_t	new_idx;
+	int	new_idx;
 
 	if (!src || src->size == 0 || !dest)
 		return ;

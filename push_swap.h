@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/25 13:20:36 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/25 16:19:38 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,31 @@ typedef struct s_stack
 	int	head;
 }		t_stack;
 
-ssize_t	stack_get_pos(t_stack *s, int idx);
-size_t	stack_get_last(t_stack *s);
-size_t	stack_get_free_pos(t_stack *s);
-t_stack	*stack_create(size_t capacity);
+typedef struct s_ps
+{
+	t_stack	*a;
+	t_stack	*b;
+}	t_ps;
+
+int		stack_get_pos(t_stack *s, int idx);
+int		stack_get_last(t_stack *s);
+int		stack_get_free_pos(t_stack *s);
+t_stack	*stack_create(int capacity);
 int		stack_insert(int num, t_stack *s);
 void	swap(t_stack *a);
 void	push(t_stack *dest, t_stack *src);
 void	rotate(t_stack *s);
 void	reverse_rotate(t_stack *s);
+void	pa(t_ps *ps);
+void	pb(t_ps *ps);
+void	rra(t_ps *ps);
+void	rrb(t_ps *ps);
+void	rrr(t_ps *ps);
+void	ra(t_ps *ps);
+void	rb(t_ps *ps);
+void	rr(t_ps *ps);
+void	sa(t_ps *ps);
+void	sb(t_ps *ps);
+void	ss(t_ps *ps);
 
 #endif
