@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:02:55 by shur              #+#    #+#             */
-/*   Updated: 2026/12/25 16:19:02 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/28 00:06:18 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,24 @@ t_stack	*stack_create(int capacity)
 	return (stack);
 }
 
+t_ps	*stack_create_both(int capacity)
+{
+	t_ps	*ps;
+	t_stack	*a;
+	t_stack	*b;
+
+	ps = malloc(sizeof(t_ps));
+	if (!ps)
+		return (NULL);
+	a = stack_create(capacity);
+	b = stack_create(capacity);
+	ps->a = a;
+	ps->b = b;
+	if (!(ps->a) || !(ps->b))
+		stack_free_all(ps);
+	return (ps);
+}
+
 int	stack_insert(int num, t_stack *s)
 {
 	if (s->size > s->capacity)
@@ -49,3 +67,15 @@ void	stack_free(t_stack *t)
 	free(t->arr);
 	free(t);
 }
+
+void	stack_free_all(t_ps *ps)
+{
+	if (!ps)
+		return ;
+	if ((ps->a))
+		stack_free(ps->a);
+	if ((ps->b))
+		stack_free(ps->b);
+	free(ps);
+}
+

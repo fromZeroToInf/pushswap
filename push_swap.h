@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/27 22:08:07 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/28 00:08:56 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
+# include "ft_printf/ft_printf.h"
 
 typedef struct s_stack
 {
@@ -34,7 +35,11 @@ int		stack_get_pos(t_stack *s, int idx);
 int		stack_get_last(t_stack *s);
 int		stack_get_free_pos(t_stack *s);
 t_stack	*stack_create(int capacity);
+t_ps	*stack_create_both(int capacity);
 int		stack_insert(int num, t_stack *s);
+void	stack_free(t_stack *t);
+void	stack_free_all(t_ps *ps);
+int		stack_is_sorted(t_stack *s);
 void	swap(t_stack *a);
 void	push(t_stack *dest, t_stack *src);
 void	rotate(t_stack *s);

@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:59:29 by shur              #+#    #+#             */
-/*   Updated: 2026/12/25 20:20:11 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/27 22:21:25 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,20 @@ int	parse_int(const char *str, int *out)
 		return (0);
 	*out = (int)(num * sign);
 	return (1);
+}
+
+int	stack_contains(t_stack *s, int num)
+{
+	int	*arr;
+	int	i;
+
+	i = 0;
+	arr = s->arr;
+	while (i < s->size)
+	{
+		if (arr[stack_get_pos(s, i)] == num)
+			return (1);
+		i++;
+	}
+	return (0);
 }
