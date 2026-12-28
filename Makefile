@@ -15,7 +15,8 @@ ops_push.c \
 ops_swap.c \
 ops_rotate.c \
 ops_reverse_rotate.c \
-stack_is_sorted.c
+stack_is_sorted.c \
+simple_sort.c
 
 OBJ = $(SRC:.c=.o)
 

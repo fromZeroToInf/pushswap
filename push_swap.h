@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/28 00:08:56 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/28 07:26:20 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,6 @@ int		parse_int(const char *str, int *out);
 int		stack_contains(t_stack *s, int num);
 int		add_number(const char *str, t_stack *s);
 int		fill_stack(t_stack *s, int count, char **args);
+void	insertion_sort(t_ps *ps);
 
 #endif

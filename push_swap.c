@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2026/12/28 00:09:19 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/28 07:27:55 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,5 +31,6 @@ int	main(int argc, char **args)
 		stack_free_all(ps);
 		return (0);
 	}
+	insertion_sort(ps);
 	return (0);
 }
