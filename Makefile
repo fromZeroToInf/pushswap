@@ -33,6 +33,9 @@ $(NAME): $(OBJ) $(PRINTF)
 $(PRINTF):
 	$(MAKE) -C $(PRINTF_DIR)
 
+test: $(NAME) $(OBJ) $(PRINTF)
+	$(CC) $(CFLAGS) -g $(OBJ) $(PRINTF) -o $(NAME)
+
 %.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
