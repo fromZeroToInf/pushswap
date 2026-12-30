@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
+/*   By: stikhomi <stikhomi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/29 20:50:30 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/30 15:37:29 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ int		stack_contains(t_stack *s, int num);
 int		add_number(const char *str, t_stack *s);
 int		fill_stack(t_stack *s, int count, char **args);
 void	insertion_sort(t_ps *ps);
+void	radix_sort(t_ps *ps);
 int		stack_to_ranks(t_stack *s);
 
 #endif
