@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 11:43:38 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 13:49:16 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 14:11:33 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,7 @@
 static int	int_sqrt(int n)
 {
 	int	i;
-	int	res;
 
-	res = 0;
 	i = 1;
 	while (i <= n)
 	{
@@ -99,5 +97,16 @@ static void	pull_max(t_ps *ps)
 
 void	chunk_sort(t_ps *ps)
 {
+	int	chunk_size;
+	int	limit;
 
+	chunk_size = int_sqrt(ps->a->size);
+	limit = chunk_size;
+	while (ps->a->size)
+	{
+		push_chunk(ps, limit);
+		limit += chunk_size;
+	}
+	while (ps->b->size)
+		pull_max(ps);
 }
