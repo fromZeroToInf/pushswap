@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:02:55 by shur              #+#    #+#             */
-/*   Updated: 2026/12/28 07:38:18 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 14:32:03 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,16 @@ t_ps	*stack_create_both(int capacity)
 	ps->a = a;
 	ps->b = b;
 	if (!(ps->a) || !(ps->b))
+	{
 		stack_free_all(ps);
+		return (NULL);
+	}
 	return (ps);
 }
 
 int	stack_insert(int num, t_stack *s)
 {
-	if (s->size > s->capacity)
+	if (s->size >= s->capacity)
 		return (0);
 	(s->arr)[stack_get_free_pos(s)] = num;
 	s->size += 1;
