@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 14:13:11 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 15:53:51 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,6 @@ void	print_stack(t_stack *s, char name);
 void	print_ps(t_ps *ps);
 double	compute_disorder(t_stack *a);
 void	chunk_sort(t_ps *ps);
+void	adaptive_sort(t_ps *ps);
 
 #endif

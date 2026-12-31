@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 15:46:24 by stikhomi         ###   ########.fr       */
+/*   Updated: 2026/12/31 15:55:00 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,10 @@ int	main(int argc, char **args)
 	if (!stack_to_ranks(ps->a))
 		return (exit_error(ps));
 	//insertion_sort(ps);
-	radix_sort(ps);
-	assert(stack_is_sorted(ps->a));
+	//radix_sort(ps);
 	//chunk_sort(ps);
+	adaptive_sort(ps);
+	assert(stack_is_sorted(ps->a));
 	stack_free_all(ps);
 	return (0);
 }
