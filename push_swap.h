@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stikhomi <stikhomi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/30 15:37:29 by stikhomi         ###   ########.fr       */
+/*   Updated: 2026/12/31 12:00:18 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,7 @@ int		fill_stack(t_stack *s, int count, char **args);
 void	insertion_sort(t_ps *ps);
 void	radix_sort(t_ps *ps);
 int		stack_to_ranks(t_stack *s);
+void	print_stack(t_stack *s, char name);
+void	print_ps(t_ps *ps);
 
 #endif

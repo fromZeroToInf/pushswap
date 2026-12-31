@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stikhomi <stikhomi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2026/12/30 16:35:32 by stikhomi         ###   ########.fr       */
+/*   Updated: 2026/12/31 12:03:20 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
+#include <assert.h>
 
 int	main(int argc, char **args)
 {
@@ -32,13 +32,10 @@ int	main(int argc, char **args)
 		stack_free_all(ps);
 		return (0);
 	}
+	stack_to_ranks(ps->a);
 	//insertion_sort(ps);
 	radix_sort(ps);
-
-	if (stack_is_sorted(ps->a))
-		printf("sorted!\n");
-	else
-		printf("not sorted!\n");
+	assert(stack_is_sorted(ps->a));
 	stack_free_all(ps);
 	return (0);
 }
