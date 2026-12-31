@@ -6,7 +6,11 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 17:48:39 by shur             ###   ########.fr       */
+<<<<<<< HEAD
+/*   Updated: 2026/12/31 17:53:06 by shur             ###   ########.fr       */
+=======
+/*   Updated: 2026/12/31 15:53:51 by stikhomi         ###   ########.fr       */
+>>>>>>> 0d0100086649f5825c0eecaaf497d3ebfac2c830
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,5 +72,6 @@ double	compute_disorder(t_stack *a);
 int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
 void	sort_small(t_ps *ps);
+void	adaptive_sort(t_ps *ps);
 
 #endif

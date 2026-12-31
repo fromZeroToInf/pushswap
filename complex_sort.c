@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 14:51:16 by stikhomi          #+#    #+#             */
-/*   Updated: 2026/12/31 12:09:38 by stikhomi         ###   ########.fr       */
+/*   Updated: 2026/12/31 15:44:19 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,17 @@ static void	do_radix_sort(t_ps *ps)
 {
 	int		n_digit;
 	int		i;
+	int		a_size;
 
 	n_digit = 0;
-	while (n_digit <= get_num_digits(ps->a->size))
+	a_size = ps->a->size;
+	while (n_digit <= get_num_digits(a_size))
 	{
 		i = 0;
-		ft_printf("n_digit = %d\n", n_digit);
-		while (i < ps->a->size)
+		//ft_printf("n_digit = %d\n", n_digit);
+		while (i < a_size)
 		{
+			//ft_printf("i = %d\n", i);
 			if ((ps->a->arr[ps->a->head] >> n_digit) % 2 == 0)
 				pb(ps);
 			else
