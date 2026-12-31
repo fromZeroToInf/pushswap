@@ -65,6 +65,7 @@ int		stack_to_ranks(t_stack *s);
 void	print_stack(t_stack *s, char name);
 void	print_ps(t_ps *ps);
 double	compute_disorder(t_stack *a);
+int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
 void	adaptive_sort(t_ps *ps);
 
