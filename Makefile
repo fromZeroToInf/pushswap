@@ -19,7 +19,7 @@ stack_is_sorted.c \
 simple_sort.c \
 complex_sort.c \
 stack_to_ranks.c \
-stack_print.c
+stack_print.c \
 medium_sort.c \
 disorder.c \
 
