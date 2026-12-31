@@ -17,8 +17,10 @@ ops_rotate.c \
 ops_reverse_rotate.c \
 stack_is_sorted.c \
 simple_sort.c \
-medium_sort.c \
+complex_sort.c \
 stack_to_ranks.c \
+stack_print.c
+medium_sort.c \
 disorder.c \
 
 OBJ = $(SRC:.c=.o)

@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
+/*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
 /*   Updated: 2026/12/31 14:40:42 by shur             ###   ########.fr       */
@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <assert.h>
 
 static int	exit_error(t_ps *ps)
 {
@@ -37,7 +38,10 @@ int	main(int argc, char **args)
 	}
 	if (!stack_to_ranks(ps->a))
 		return (exit_error(ps));
-	chunk_sort(ps);
+	//insertion_sort(ps);
+	radix_sort(ps);
+	assert(stack_is_sorted(ps->a));
+	//chunk_sort(ps);
 	stack_free_all(ps);
 	return (0);
 }
