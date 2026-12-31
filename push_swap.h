@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 15:03:19 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 17:48:39 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,5 +67,6 @@ void	print_ps(t_ps *ps);
 double	compute_disorder(t_stack *a);
 int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
+void	sort_small(t_ps *ps);
 
 #endif
