@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 11:43:38 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 14:11:33 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 14:46:43 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	push_chunk(t_ps *ps, int limit)
 	}
 }
 
-static	int	find_max_pos(t_stack *s)
+static int	find_max_pos(t_stack *s)
 {
 	int	max_idx;
 	int	max_val;

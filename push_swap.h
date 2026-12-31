@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 14:13:11 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 15:03:19 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ int		fill_stack(t_stack *s, int count, char **args);
 void	insertion_sort(t_ps *ps);
 int		stack_to_ranks(t_stack *s);
 double	compute_disorder(t_stack *a);
+int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
 
 #endif
