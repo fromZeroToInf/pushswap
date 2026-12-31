@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:02:55 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 14:32:03 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 21:11:00 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ t_ps	*stack_create_both(int capacity)
 		stack_free_all(ps);
 		return (NULL);
 	}
+	ps->strategy = ADAPTIVE;
+	ps->bench = 0;
 	return (ps);
 }
 

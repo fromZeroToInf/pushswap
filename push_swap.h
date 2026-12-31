@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 17:58:39 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/31 21:09:19 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,20 @@ typedef struct s_stack
 	int	head;
 }		t_stack;
 
+typedef enum e_strategy
+{
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+}	t_strategy;
+
 typedef struct s_ps
 {
-	t_stack	*a;
-	t_stack	*b;
+	t_stack		*a;
+	t_stack		*b;
+	t_strategy	strategy;
+	int			bench;
 }	t_ps;
 
 int		stack_get_pos(t_stack *s, int idx);
