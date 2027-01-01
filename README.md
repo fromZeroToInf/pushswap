@@ -50,7 +50,7 @@ Invalid numbers, values outside the `int` range, duplicates and unknown flags pr
 
 Each stack is a **ring buffer**: an array whose end is connected to its beginning. `head` is the index of the top element.
 
-```text
+```ps
 stack:   arr, capacity, size, head
 pos(i) = (head + i) mod capacity                       # i-th element from the top
 
@@ -75,7 +75,7 @@ Before sorting, each number is replaced by its rank from `0` to `n - 1`. The ord
 
 ### Small sort (n ≤ 5)
 
-```text
+```ps
 while a has more than 3 numbers:                      # at most 2 times
     rotate the minimum of a to the top (shorter way)  # O(1), because n ≤ 5
     pb                                                # O(1)
@@ -92,7 +92,7 @@ while b is not empty:                                 # at most 2 times
 
 `b` is kept sorted, with the largest number on top.
 
-```text
+```ps
 while a is not empty:                                      # n times
     rb until top of a >= top of b (at most one full turn)  # O(n)
     pb                                                     # O(1)
@@ -100,6 +100,8 @@ while a is not empty:                                      # n times
 while b is not empty:                                      # n times
     pa                                                     # O(1)
 ```
+
+**Why rotate back:** `b` must be in descending order with the largest number on top, so that the next number is inserted at the right place and the final `pa` operations leave `a` in ascending order.
 
 **Why:** it is easy to verify and cheap for nearly sorted input, because few rotations are needed.
 
@@ -113,7 +115,7 @@ $$
 
 The ranks are divided into chunks of size √n (rounded down).
 
-```text
+```ps
 limit = √n
 while a is not empty:                                 # O(√n) times, once per chunk
     for each number currently in a:                   # O(n) times
