@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 10:57:18 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 12:57:00 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,17 @@ static int	exit_error(t_ps *ps)
 int	main(int argc, char **args)
 {
 	t_ps	*ps;
+	int		start;
 
 	if (argc < 2)
 		return (0);
 	ps = stack_create_both(argc - 1);
 	if (!ps)
 		return (exit_error(ps));
-	if (!fill_stack(ps->a, argc - 1, args + 1))
+	start = parse_flags_ps(argc, args, ps);
+	if (!start)
+		return (exit_error(ps));
+	if (!fill_stack(ps->a, argc - start, args + start))
 		return (exit_error(ps));
 	if (stack_is_sorted(ps->a))
 	{
@@ -38,13 +42,7 @@ int	main(int argc, char **args)
 	}
 	if (!stack_to_ranks(ps->a))
 		return (exit_error(ps));
-	//insertion_sort(ps);
-	//radix_sort(ps);
-	//chunk_sort(ps);
-	if (ps->a->size <= 5)
-		sort_small(ps);
-	else
-		adaptive_sort(ps);
+	run_strategy(ps);
 	assert(stack_is_sorted(ps->a));
 	stack_free_all(ps);
 	return (0);
