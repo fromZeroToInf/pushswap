@@ -22,7 +22,6 @@ stack_to_ranks.c \
 stack_print.c \
 medium_sort.c \
 disorder.c \
-adaptive_sort.c \
 sort_low.c \
 run_strategy.c \
 benchmark.c
@@ -58,4 +57,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test

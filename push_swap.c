@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <assert.h>
 
 static int	exit_error(t_ps *ps)
 {
@@ -43,7 +42,8 @@ int	main(int argc, char **args)
 	if (!stack_to_ranks(ps->a))
 		return (exit_error(ps));
 	run_strategy(ps);
-	assert(stack_is_sorted(ps->a));
+	if (!stack_is_sorted(ps->a))
+		return (exit_error(ps));
 	stack_free_all(ps);
 	return (0);
 }

@@ -6,55 +6,33 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 11:31:15 by stikhomi          #+#    #+#             */
-/*   Updated: 2027/01/01 16:14:45 by stikhomi         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:22:31 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <unistd.h>
 #include "push_swap.h"
 
-/*
-The optional benchmark mode (--bench) must display, after sorting:
-◦ The computed disorder (% with two decimals).
-◦ The name of the strategy used and its theoretical complexity class.
-◦ The total number of operations.
-◦ The count of each operation type (sa, sb, ss, pa, pb, ra, rb, rr, rra, rrb,
-rrr).
-The benchmark output must be sent to stderr and only appear when the flag is
-present.
-*/
-
-#include <unistd.h>
-
-static	void print_op_name_padded(t_op op, int fd, const char *prefix)
+static void	print_op_name_padded(t_op op, int fd, const char *prefix)
 {
+	const char	*names[OP_COUNT];
+
+	names[SA] = " SA";
+	names[SB] = " SB";
+	names[SS] = " SS";
+	names[PA] = " PA";
+	names[PB] = " PB";
+	names[RA] = " RA";
+	names[RB] = " RB";
+	names[RR] = " RR";
+	names[RRA] = "RRA";
+	names[RRB] = "RRB";
+	names[RRR] = "RRR";
 	write(fd, prefix, ft_strlen(prefix));
-	if (op == SA)
-		write(fd, " SA", 3);
-	else if (op == SB)
-		write(fd, " SB", 3);
-	else if (op == SS)
-		write(fd, " SS", 3);
-	else if (op == PA)
-		write(fd, " PA", 3);
-	else if (op == PB)
-		write(fd, " PB", 3);
-	else if (op == RA)
-		write(fd, " RA", 3);
-	else if (op == RB)
-		write(fd, " RB", 3);
-	else if (op == RR)
-		write(fd, " RR", 3);
-	else if (op == RRA)
-		write(fd, "RRA", 3);
-	else if (op == RRB)
-		write(fd, "RRB", 3);
-	else if (op == RRR)
-		write(fd, "RRR", 3);
-	else
-		write(fd, "ERR", 3);
+	write(fd, names[op], 3);
 }
 
-static	void print_op_counts(t_ps *ps, int fd, const char *prefix)
+static void	print_op_counts(t_ps *ps, int fd, const char *prefix)
 {
 	int	op;
 	int	total;
@@ -81,7 +59,7 @@ static	void print_op_counts(t_ps *ps, int fd, const char *prefix)
 	}
 }
 
-static void print_disorder(double disorder, int fd, const char *prefix)
+static void	print_disorder(double disorder, int fd, const char *prefix)
 {
 	int	percent;
 	int	basis_point;
@@ -89,11 +67,14 @@ static void print_disorder(double disorder, int fd, const char *prefix)
 
 	write(fd, prefix, ft_strlen(prefix));
 	if (disorder < 0 || disorder > 1)
+	{
 		write(fd, "err", 3);
-	scaled = disorder * 100.0 + 0.5;
+		return ;
+	}
+	scaled = disorder * 10000.0 + 0.5;
 	percent = scaled / 100;
 	basis_point = scaled % 100;
-	write(fd, "disorder: ", 11);
+	write(fd, "disorder: ", 10);
 	ft_putnbr_fd(percent, fd);
 	write(fd, ".", 1);
 	if (basis_point < 10)
@@ -103,30 +84,41 @@ static void print_disorder(double disorder, int fd, const char *prefix)
 	write(fd, "\n", 1);
 }
 
-static void print_strategy(t_strategy strategy, int fd, const char *prefix)
+static void	print_strategy_and_method(t_ps *ps, int fd, const char *prefix)
 {
+	t_strategy	strategy;
+	t_method	method;
+
+	strategy = ps->strategy;
+	method = ps->method;
 	write(fd, prefix, ft_strlen(prefix));
 	write(fd, "strategy: ", 10);
-	// FIXME: we don't preserve adaptive??
 	if (strategy == ADAPTIVE)
-		write(fd, "Adaptive", 8);
-	else if (strategy == SIMPLE)
-		write(fd, "Simple / O (n ^ 2)", 18);
-	else if (strategy == MEDIUM)
-		write(fd, "Medium / O(n sqrt n)", 20);
-	else if (strategy == COMPLEX)
-		write(fd, "Complex / O(n log n)", 20);
+		write(fd, "adaptive", 8);
+	else if (strategy == SIMPLE || strategy == MEDIUM || strategy == COMPLEX)
+		write(fd, "explicit", 8);
 	else
-		write(fd, "No such strategy!", 17);
+		write(fd, "unknown", 7);
+	write(fd, "\n", 1);
+	write(fd, prefix, ft_strlen(prefix));
+	write(fd, "method: ", 8);
+	if (method == SMALL)
+		write(fd, "small (n <= 5) / O(1)", 21);
+	else if (method == INSERTION)
+		write(fd, "simple (insertion) / O(n^2)", 27);
+	else if (method == CHUNK)
+		write(fd, "medium (chunk) / O(n sqrt n)", 28);
+	else if (method == RADIX)
+		write(fd, "complex (radix) / O(n log n)", 28);
 	write(fd, "\n", 1);
 }
 
 void	print_benchmark(t_ps *ps)
 {
 	int	fd;
-	
-	fd = 1;	// FIXME stderr
+
+	fd = 2;
 	print_disorder(ps->disorder, fd, "[bench] ");
-	print_strategy(ps->strategy, fd, "[bench] ");
+	print_strategy_and_method(ps, fd, "[bench] ");
 	print_op_counts(ps, fd, "[bench] ");
 }

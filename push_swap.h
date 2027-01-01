@@ -34,6 +34,14 @@ typedef enum e_strategy
 	NO_STRATEGY,
 }	t_strategy;
 
+typedef enum e_method
+{
+	SMALL,
+	INSERTION,
+	CHUNK,
+	RADIX
+}	t_method;
+
 typedef enum e_op
 {
 	SA,
@@ -54,7 +62,8 @@ typedef struct s_ps
 {
 	t_stack		*a;
 	t_stack		*b;
-	t_strategy	strategy;
+	t_strategy	strategy;	// how a method was chosen
+	t_method		method;	// what method actually ran
 	double		disorder;
 	int			bench;
 	int			op_count[OP_COUNT];
@@ -97,7 +106,6 @@ double	compute_disorder(t_stack *a);
 int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
 void	sort_small(t_ps *ps);
-void	adaptive_sort(t_ps *ps);
 int		parse_flags_ps(int argc, char **args, t_ps *ps);
 void	run_strategy(t_ps *ps);
 void	print_benchmark(t_ps *ps);
