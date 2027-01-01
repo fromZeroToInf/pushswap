@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:59:29 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 11:30:36 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 11:33:04 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,5 @@ int	parse_flags(const char *str)
 	strats[1] = "--simple";
 	strats[2] = "--medium";
 	strats[3] = "--complex";
-	strats[4] = "--bench";
 	return (0);
 }
