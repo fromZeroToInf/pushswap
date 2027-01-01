@@ -71,7 +71,7 @@ reverse rotate:  arr[pos(-1)] = arr[pos(size - 1)]     # O(1)
 
 Before sorting, each number is replaced by its rank from `0` to `n - 1`. The order stays the same, and the value ranges of the chunks become easy to compute.
 
-**Memory:** all strategies work directly on the two stacks, plus one temporary array for the ranks, so memory usage is **O(n)**.
+**Memory:** all strategies work directly on the two stacks, so the memory usage is **O(n)**.
 
 ### Small sort (n ≤ 5)
 
