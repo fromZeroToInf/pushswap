@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 14:10:36 by stikhomi         ###   ########.fr       */
+/*   Updated: 2027/01/01 18:36:43 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ typedef struct s_ps
 	t_stack		*a;
 	t_stack		*b;
 	t_strategy	strategy;	// how a method was chosen
-	t_method		method;	// what method actually ran
+	t_method	method;		// what method actually ran
 	double		disorder;
 	int			bench;
 	int			op_count[OP_COUNT];

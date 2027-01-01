@@ -53,6 +53,7 @@ t_ps	*stack_create_both(int capacity)
 	}
 	ps->strategy = NO_STRATEGY;
 	ps->bench = 0;
+	ft_bzero(ps->op_count, sizeof(ps->op_count));
 	return (ps);
 }
 

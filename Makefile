@@ -48,7 +48,7 @@ test: $(NAME) $(OBJ) $(PRINTF)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJ)
+	rm -f $(OBJ)
 	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean

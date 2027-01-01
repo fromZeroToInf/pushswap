@@ -48,17 +48,6 @@ static void	run_chosen_method(t_ps *ps)
 
 void	run_strategy(t_ps *ps)
 {
-	int	i;
-
-	i = 0;
-	if (ps->bench)
-	{
-		while (i < OP_COUNT)
-		{
-			ps->op_count[i] = 0;
-			i++;
-		}
-	}
 	choose_method(ps);
 	run_chosen_method(ps);
 	if (ps->bench)

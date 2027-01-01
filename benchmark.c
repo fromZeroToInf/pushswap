@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
 #include "push_swap.h"
 
 static void	print_op_name_padded(t_op op, int fd, const char *prefix)
