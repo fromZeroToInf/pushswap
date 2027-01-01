@@ -24,7 +24,8 @@ medium_sort.c \
 disorder.c \
 adaptive_sort.c \
 sort_low.c \
-run_strategy.c
+run_strategy.c \
+benchmark.c
 
 OBJ = $(SRC:.c=.o)
 
