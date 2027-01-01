@@ -75,7 +75,7 @@ Before sorting, each number is replaced by its rank from `0` to `n - 1`. The ord
 
 ### Small sort (n ≤ 5)
 
-```ps
+```python
 while a has more than 3 numbers:                      # at most 2 times
     rotate the minimum of a to the top (shorter way)  # O(1), because n ≤ 5
     pb                                                # O(1)
@@ -92,7 +92,7 @@ while b is not empty:                                 # at most 2 times
 
 `b` is kept sorted, with the largest number on top.
 
-```ps
+```python
 while a is not empty:                                      # n times
     rb until top of a >= top of b (at most one full turn)  # O(n)
     pb                                                     # O(1)
@@ -115,7 +115,7 @@ $$
 
 The ranks are divided into chunks of size √n (rounded down).
 
-```ps
+```python
 limit = √n
 while a is not empty:                                 # O(√n) times, once per chunk
     for each number currently in a:                   # O(n) times
