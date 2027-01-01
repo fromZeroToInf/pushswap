@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2027/01/01 12:26:09 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 14:13:36 by stikhomi         ###   ########.fr       */
+/*   Updated: 2027/01/01 20:59:12 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,8 @@ static void	run_chosen_method(t_ps *ps)
 void	run_strategy(t_ps *ps)
 {
 	choose_method(ps);
-	run_chosen_method(ps);
+	if (!stack_is_sorted(ps->a))
+		run_chosen_method(ps);
 	if (ps->bench)
 		print_benchmark(ps);
 }

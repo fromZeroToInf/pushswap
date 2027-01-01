@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 12:57:00 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 20:58:08 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,6 @@ int	main(int argc, char **args)
 		return (exit_error(ps));
 	if (!fill_stack(ps->a, argc - start, args + start))
 		return (exit_error(ps));
-	if (stack_is_sorted(ps->a))
-	{
-		stack_free_all(ps);
-		return (0);
-	}
 	if (!stack_to_ranks(ps->a))
 		return (exit_error(ps));
 	run_strategy(ps);
