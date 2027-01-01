@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 21:50:25 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 15:55:00 by stikhomi         ###   ########.fr       */
+/*   Updated: 2027/01/01 10:57:18 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,10 @@ int	main(int argc, char **args)
 	//insertion_sort(ps);
 	//radix_sort(ps);
 	//chunk_sort(ps);
-	adaptive_sort(ps);
+	if (ps->a->size <= 5)
+		sort_small(ps);
+	else
+		adaptive_sort(ps);
 	assert(stack_is_sorted(ps->a));
 	stack_free_all(ps);
 	return (0);

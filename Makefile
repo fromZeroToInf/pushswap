@@ -22,7 +22,8 @@ stack_to_ranks.c \
 stack_print.c \
 medium_sort.c \
 disorder.c \
-adaptive_sort.c
+adaptive_sort.c \
+sort_low.c
 
 OBJ = $(SRC:.c=.o)
 
