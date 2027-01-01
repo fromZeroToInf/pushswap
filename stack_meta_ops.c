@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_meta_ops.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
+/*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 10:02:55 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 11:33:25 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 14:04:11 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ t_ps	*stack_create_both(int capacity)
 	}
 	ps->strategy = NO_STRATEGY;
 	ps->bench = 0;
+	ft_bzero(ps->op_count, sizeof(ps->op_count));
 	return (ps);
 }
 

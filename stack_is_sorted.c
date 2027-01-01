@@ -18,6 +18,8 @@ int	stack_is_sorted(t_stack *s)
 	int	i;
 	int	*arr;
 
+	if (s->size < 2)
+		return (1);
 	arr = s->arr;
 	tmp = arr[s->head];
 	i = 1;

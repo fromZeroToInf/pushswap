@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2027/01/01 12:55:11 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 18:36:43 by stikhomi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,39 @@ typedef enum e_strategy
 	NO_STRATEGY,
 }	t_strategy;
 
+typedef enum e_method
+{
+	SMALL,
+	INSERTION,
+	CHUNK,
+	RADIX
+}	t_method;
+
+typedef enum e_op
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR,
+	OP_COUNT,
+}	t_op;
+
 typedef struct s_ps
 {
 	t_stack		*a;
 	t_stack		*b;
-	t_strategy	strategy;
+	t_strategy	strategy;	// how a method was chosen
+	t_method	method;		// what method actually ran
+	double		disorder;
 	int			bench;
+	int			op_count[OP_COUNT];
 }	t_ps;
 
 int		stack_get_pos(t_stack *s, int idx);
@@ -79,8 +106,8 @@ double	compute_disorder(t_stack *a);
 int		find_max_pos(t_stack *s);
 void	chunk_sort(t_ps *ps);
 void	sort_small(t_ps *ps);
-void	adaptive_sort(t_ps *ps);
 int		parse_flags_ps(int argc, char **args, t_ps *ps);
 void	run_strategy(t_ps *ps);
+void	print_benchmark(t_ps *ps);
 
 #endif

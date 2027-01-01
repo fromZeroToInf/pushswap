@@ -22,9 +22,9 @@ stack_to_ranks.c \
 stack_print.c \
 medium_sort.c \
 disorder.c \
-adaptive_sort.c \
 sort_low.c \
-run_strategy.c
+run_strategy.c \
+benchmark.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -48,7 +48,7 @@ test: $(NAME) $(OBJ) $(PRINTF)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJ)
+	rm -f $(OBJ)
 	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
@@ -57,4 +57,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test
