@@ -6,7 +6,7 @@
 /*   By: stikhomi <stikhomi@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:23:23 by shur              #+#    #+#             */
-/*   Updated: 2026/12/31 21:09:19 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 11:30:04 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ typedef enum e_strategy
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
+	NO_STRATEGY,
 }	t_strategy;
 
 typedef struct s_ps

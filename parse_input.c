@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:59:29 by shur              #+#    #+#             */
-/*   Updated: 2026/12/27 22:21:25 by shur             ###   ########.fr       */
+/*   Updated: 2027/01/01 11:30:36 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,17 @@ int	stack_contains(t_stack *s, int num)
 			return (1);
 		i++;
 	}
+	return (0);
+}
+
+int	parse_flags(const char *str)
+{
+	const char	*strats[5];
+
+	strats[0] = "--adaptive";
+	strats[1] = "--simple";
+	strats[2] = "--medium";
+	strats[3] = "--complex";
+	strats[4] = "--bench";
 	return (0);
 }
