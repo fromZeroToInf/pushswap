@@ -135,23 +135,46 @@ $$
 O(\sqrt{n}) \cdot O(n) + n \cdot O(\sqrt{n}) = O(n\sqrt{n})
 $$
 
-### <span style="color: orange;">Complex: radix sort TODO</span>
+### Complex: binary LSD radix sort
 
+A binary least-significant-digit radix sort processes the numbers (converted to ranks) one bit at a time, from the least significant bit to the most significant bit.
+
+```python
+for bit in every binary position:                       # O(log n) times
+    for i in range(n):                                  # O(n) times
+        if (top(a) & (1 << bit)) != 0:
+            ra                                              # keep the 1 in a
+        else:
+            pb                                              # move the 0 to b
+    while b is not empty:
+        pa                                              # restore the elements to a
+```
+
+**Why:** each pass moves elements with a `0` bit to `b`, while those with a `1` bit rotate to the end of `a`. Elements are then returned from `b` with `pa`. Because the scan starts with the least significant bit and preserves the relative order of equal-bit elements, each pass adds the next level of sorting. After the most significant bit is processed, `a` is sorted.
+
+**Why binary LSD:** each rank needs at most $\lceil\log_2 n\rceil$ bits. Compared to other sorting algorithms of the same complexity class, radix sort maps well onto the double-stack architecture.
+
+**Complexity:**
+
+$$
+\lceil\log_2 n\rceil \cdot O(n) = O(n\log n)
+$$
 
 ## Contributions
 
 **Foreword: Tasks are not distributed based on quantity but on difficulty, so they are still fairly and evenly distributed.**
 - **shur:** stack data structure and operations, input parsing, disorder metric, ranks, small sort, insertion sort, chunk sort
-- **stikhomi:** <span style="color: orange;">TODO</span>
+- **stikhomi:** radix sort, adaptive sort, benchmark mode
 
 ## Resources
 
 - [Insertion sort (Wikipedia)](https://en.wikipedia.org/wiki/Insertion_sort)
 - [Bucket sort (Wikipedia)](https://en.wikipedia.org/wiki/Bucket_sort): the general idea behind chunk sort, grouping values by range
-- [Jamie Dawson, "Push_Swap: The least amount of moves with two stacks" (2019)](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a): chunk approach for push_swap. Our version differs: it uses chunks of size √n instead of a fixed number of chunks, and it only rotates `a` in one direction while pushing.
 - [Radix sort (Wikipedia)](https://en.wikipedia.org/wiki/Radix_sort)
+- [Jamie Dawson, "Push_Swap: The least amount of moves with two stacks" (2019)](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a): chunk approach for push_swap. Our version differs: it uses chunks of size √n instead of a fixed number of chunks, and it only rotates `a` in one direction while pushing.
 
 ### Use of AI
 
 - Initial project overview for planning and structuring the project after following planning instructions.
 - The readme is partially created with AI assistance.
+- AI was used to double-check compliance with requirements and suggest code style improvements (no code was AI-generated).
